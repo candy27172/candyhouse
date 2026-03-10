@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大数据管理与应用：数字时代的核心驱动力</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9ff;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 80px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 导航栏样式 */
+        #main-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #3a86ff;
+            cursor: pointer;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background-color: #3a86ff;
+            color: white;
+        }
+        
+        /* 页面主要部分样式 */
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid #eaeaea;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2d3047;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #3a86ff, #8338ec);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: #6c757d;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 50px;
+        }
+        
+        /* 卡片样式 */
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            color: #3a86ff;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-title i {
+            margin-right: 10px;
+        }
+        
+        /* 图表容器样式 */
+        .chart-container {
+            width: 100%;
+            height: 400px;
+            margin: 30px 0;
+            border-radius: 10px;
+            background-color: white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+        }
+        
+        .chart-title {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #2d3047;
+            margin-bottom: 15px;
+        }
+        
+        /* 专业比较表格样式 */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .comparison-table th {
+            background-color: #3a86ff;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .comparison-table tr:hover {
+            background-color: #f8faff;
+        }
+        
+        /* 交互式元素样式 */
+        .interactive-box {
+            background: linear-gradient(135deg, #f8faff, #eef4ff);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 5px solid #3a86ff;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .interactive-box:hover {
+            background: linear-gradient(135deg, #eef4ff, #e0ebff);
+            transform: translateX(10px);
+        }
+        
+        /* 页脚样式 - 已修改部分 */
+        footer {
+            background-color: #2d3047;
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+            padding: 0 25px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: #3a86ff;
+            border-left: 4px solid #3a86ff;
+            padding-left: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* 新增：关于本专业的段落样式 */
+        .about-description {
+            text-align: justify;
+            line-height: 1.7;
+            color: #e0e0e0;
+            margin-bottom: 25px;
+        }
+        
+        /* 新增：核心能力列表样式 */
+        .core-abilities {
+            padding-left: 20px;
+            list-style-type: square;
+            color: #e0e0e0;
+        }
+        
+        .core-abilities li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            padding-left: 8px;
+        }
+        
+        /* 新增：发展全景段落样式 */
+        .prospect-description {
+            text-align: justify;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* 新增：行业小框样式 */
+        .industry-box-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .industry-box {
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .industry-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* 新增：专业方向卡片样式 */
+        .direction-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid transparent;
+        }
+        
+        .direction-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .direction-card-title {
+            font-size: 1.4rem;
+            color: #2d3047;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .direction-card-title i {
+            margin-right: 10px;
+            font-size: 1.6rem;
+        }
+        
+        .direction-card-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .direction-column {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .direction-column h4 {
+            color: #3a86ff;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+        
+        .direction-column ul {
+            padding-left: 20px;
+            list-style-type: disc;
+        }
+        
+        .direction-column li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .section {
+                padding: 50px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .chart-container {
+                height: 300px;
+            }
+            
+            /* 响应式：页脚部分 */
+            .footer-section {
+                padding: 0 15px;
+                margin-bottom: 40px;
+            }
+            
+            .footer-section h3 {
+                margin-bottom: 20px;
+            }
+            
+            /* 响应式：行业小框 */
+            .industry-box-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            /* 响应式：专业方向卡片 */
+            .direction-card-content {
+                flex-direction: column;
+            }
+            
+            .direction-column {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav id="main-nav">
+        <div class="nav-container">
+            <div class="nav-logo">📊 大数据专业全景</div>
+            <ul class="nav-links">
+                <li><a href="#overview" class="nav-link active">专业概览</a></li>
+                <li><a href="#background" class="nav-link">时代背景</a></li>
+                <li><a href="#positioning" class="nav-link">专业定位</a></li>
+                <li><a href="#curriculum" class="nav-link">课程体系</a></li>
+                <li><a href="#career" class="nav-link">职业前景</a></li>
+                <li><a href="#comparison" class="nav-link">专业比较</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- 专业概览 -->
+    <section id="overview" class="section">
+        <div class="container">
+            <h2 class="section-title">大数据管理与应用专业概览</h2>
+            <p class="section-subtitle">融合数据技术与管理智慧，培养数字化时代的核心人才</p>
+            
+            <div class="card">
+                <h3 class="card-title"><i>📈</i> 什么是大数据管理与应用？</h3>
+                <p>大数据管理与应用是一门交叉学科，旨在培养既掌握大数据技术，又具备管理和业务分析能力的复合型人才。该专业的学生学习如何收集、存储、处理、分析和可视化大规模数据，并将数据洞察转化为有效的商业决策。</p>
+                
+                <div class="interactive-box" id="definition-box">
+                    <h4>💡 核心价值：连接技术与业务</h4>
+                    <p>大数据管理与应用专业的核心价值在于架起技术团队与业务部门之间的桥梁。专业人员不仅理解数据技术的原理和实现，更懂得如何将数据分析结果转化为可执行的商业策略，从而驱动组织创新和效率提升。</p>
+                    <div id="value-chart" class="chart-container" style="height: 300px;"></div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i>🎯</i> 专业培养目标</h3>
+                <p>大数据管理与应用专业旨在培养具备以下能力的专业人才：</p>
+                <ul style="padding-left: 20px; margin-top: 15px;">
+                    <li>掌握大数据采集、存储、处理和分析的核心技术</li>
+                    <li>具备数据思维，能够从海量数据中发现业务价值</li>
+                    <li>理解企业业务逻辑，能将数据分析结果转化为商业决策</li>
+                    <li>熟悉数据治理与数据伦理，确保数据应用合规</li>
+                    <li>具备跨领域协作能力，在团队中发挥数据专家作用</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 时代背景 -->
+    <section id="background" class="section">
+        <div class="container">
+            <h2 class="section-title">时代背景：数据洪流下的专业诞生</h2>
+            <p class="section-subtitle">全球数据爆炸式增长催生了对专业数据管理人才的迫切需求</p>
+            
+            <div class="chart-container">
+                <div class="chart-title">全球数据量增长趋势 (2020-2027预测)</div>
+                <div id="data-growth-chart" style="width: 100%; height: 350px;"></div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i>🌍</i> 数据爆炸的时代</h3>
+                <p>随着数字化转型加速，全球数据量正以前所未有的速度增长。到2027年，全球数据总量预计将超过300ZB（1ZB=1万亿GB），这相当于观看高清视频连续播放超过300亿年所产生的数据量。</p>
+                
+                <div class="interactive-box">
+                    <h4>🔍 数据利用率挑战</h4>
+                    <p>尽管数据量激增，但企业实际有效利用的数据不足收集总量的三分之一。数据孤岛、技术门槛和人才缺乏是阻碍数据价值释放的主要障碍，这也正是大数据管理与应用专业诞生的根本原因。</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i>👥</i> 人才需求与缺口</h3>
+                <p>大数据产业的快速发展带来了巨大的人才需求。据行业报告，中国大数据领域人才缺口已超过250万，且这一缺口仍在持续扩大。具备"技术+业务"复合能力的数据管理人才尤为稀缺。</p>
+                
+                <div class="chart-container">
+                    <div class="chart-title">大数据人才需求分布</div>
+                    <div id="talent-demand-chart" style="width: 100%; height: 350px;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 专业定位 -->
+    <section id="positioning" class="section">
+        <div class="container">
+            <h2 class="section-title">专业定位：技术与管理的交叉点</h2>
+            <p class="section-subtitle">在计算机科学、统计学和管理学的交汇处建立独特专业优势</p>
+            
+            <div class="card">
+                <h3 class="card-title"><i>📍</i> 学科交叉定位</h3>
+                <p>大数据管理与应用专业位于计算机科学、统计学和管理学三大领域的交叉点，形成了独特的"三角定位"。这种定位使专业既区别于纯技术导向的数据科学专业，也不同于偏重理论的管理学专业。</p>
+                
+                <div class="chart-container">
+                    <div class="chart-title">专业知识结构分布</div>
+                    <div id="knowledge-radar-chart" style="width: 100%; height: 350px;"></div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i>🌉</i> "数据桥梁"角色</h3>
+                <p>大数据管理与应用专业培养的核心是"数据翻译者"或"数据桥梁"角色。这些专业人才能够：</p>
+                
+                <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px;">
+                    <div style="flex: 1; min-width: 250px; background: #f0f7ff; padding: 20px; border-radius: 8px;">
+                        <h4 style="color: #3a86ff;">理解业务需求</h4>
+                        <p>与业务部门沟通，理解业务痛点和目标，将模糊的业务需求转化为明确的数据问题。</p>
+                    </div>
+                    <div style="flex: 1; min-width: 250px; background: #f0f7ff; padding: 20px; border-radius: 8px;">
+                        <h4 style="color: #3a86ff;">设计数据解决方案</h4>
+                        <p>基于业务需求设计数据采集、处理和分析方案，选择合适的技术工具和方法论。</p>
+                    </div>
+                    <div style="flex: 1; min-width: 250px; background: #f0f7ff; padding: 20px; border-radius: 8px;">
+                        <h4 style="color: #3a86ff;">传达数据洞察</h4>
+                        <p>将复杂的数据分析结果转化为易于理解的可视化呈现和 actionable insights，支持决策制定。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 课程体系 -->
+    <section id="curriculum" class="section">
+        <div class="container">
+            <h2 class="section-title">课程体系：构建多维能力结构</h2>
+            <p class="section-subtitle">技术、分析与管理的融合课程设计，培养复合型数据专家</p>
+            
+            <div class="card">
+                <h3 class="card-title"><i>📚</i> 典型课程结构</h3>
+                <p>大数据管理与应用专业的课程体系通常采用"基础-核心-应用"三层递进结构，确保学生建立扎实的理论基础并掌握实用技能。</p>
+                
+                <div class="chart-container">
+                    <div class="chart-title">课程类型分布</div>
+                    <div id="curriculum-pie-chart" style="width: 100%; height: 350px;"></div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i>🔧</i> 核心技术与工具</h3>
+                <p>专业学生将掌握从数据采集到决策支持全流程的技术与工具：</p>
+                
+                <div style="margin-top: 20px;">
+                    <h4>数据处理与分析工具</h4>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 15px 0;">
+                        <span style="background: #e3f2fd; padding: 8px 15px; border-radius: 20px;">Python</span>
+                        <span style="background: #e3f2fd; padding: 8px 15px; border-radius: 20px;">R语言</span>
+                        <span style="background: #e3f2fd; padding: 8px 15px; border-radius: 20px;">SQL</span>
+                        <span style="background: #e3f2fd; padding: 8px 15px; border-radius: 20px;">Hadoop/Spark</span>
+                        <span style="background: #e3f2fd; padding: 8px 15px; border-radius: 20px;">Tableau</span>
+                        <span style="background: #e3f2fd; padding: 8px 15px; border-radius: 20px;">Power BI</span>
+                    </div>
+                    
+                    <h4 style="margin-top: 20px;">关键技能培养</h4>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-top: 10px;">
+                        <div style="margin-bottom: 15px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span>数据清洗与预处理</span>
+                                <span>85%</span>
+                            </div>
+                            <div style="height: 8px; background: #e9ecef; border-radius: 4px; overflow: hidden;">
+                                <div style="width: 85%; height: 100%; background: #3a86ff;"></div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span>统计分析能力</span>
+                                <span>80%</span>
+                            </div>
+                            <div style="height: 8px; background: #e9ecef; border-radius: 4px; overflow: hidden;">
+                                <div style="width: 80%; height: 100%; background: #3a86ff;"></div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span>机器学习应用</span>
+                                <span>75%</span>
+                            </div>
+                            <div style="height: 8px; background: #e9ecef; border-radius: 4px; overflow: hidden;">
+                                <div style="width: 75%; height: 100%; background: #3a86ff;"></div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span>数据可视化</span>
+                                <span>90%</span>
+                            </div>
+                            <div style="height: 8px; background: #e9ecef; border-radius: 4px; overflow: hidden;">
+                                <div style="width: 90%; height: 100%; background: #3a86ff;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i>🎓</i> 实践能力培养</h3>
+                <p>大数据管理与应用专业高度重视实践能力的培养，通过以下方式确保学生学以致用：</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <div style="background: #f8f9ff; padding: 20px; border-radius: 10px; text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 10px;">📁</div>
+                        <h4>课程项目</h4>
+                        <p>每门核心课程都包含实践项目，应用所学知识解决真实场景中的问题。</p>
+                    </div>
+                    <div style="background: #f8f9ff; padding: 20px; border-radius: 10px; text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 10px;">🏆</div>
+                        <h4>数据竞赛</h4>
+                        <p>鼓励学生参加Kaggle、天池等数据科学竞赛，在实战中提升能力。</p>
+                    </div>
+                    <div style="background: #f8f9ff; padding: 20px; border-radius: 10px; text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 10px;">🏢</div>
+                        <h4>企业实习</h4>
+                        <p>与行业企业合作，提供实习机会，了解实际工作环境和需求。</p>
+                    </div>
+                    <div style="background: #f8f9ff; padding: 20px; border-radius: 10px; text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 10px;">📊</div>
+                        <h4>毕业设计</h4>
+                        <p>基于真实业务问题的毕业设计项目，综合运用所学知识解决问题。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 职业前景 -->
+    <section id="career" class="section">
+        <div class="container">
+            <h2 class="section-title">职业前景：多元发展的数据时代</h2>
+            <p class="section-subtitle">大数据专业人才在数字化浪潮中拥有广阔的职业发展空间</p>
+            
+            <div class="chart-container">
+                <div class="chart-title">大数据相关职位薪资分布 (年薪：万元)</div>
+                <div id="salary-chart" style="width: 100%; height: 350px;"></div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i>🚀</i> 职业发展路径</h3>
+                <p>大数据管理与应用专业毕业生拥有多元化的职业发展路径，可依据个人兴趣和专长选择不同方向：</p>
+                
+                <div style="margin-top: 20px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 300px; padding: 20px;">
+                            <h4>技术专家路径</h4>
+                            <ul style="margin-top: 10px;">
+                                <li>初级：数据分析师 / 数据工程师</li>
+                                <li>中级：数据科学家 / 算法工程师</li>
+                                <li>高级：首席数据官 / 数据架构师</li>
+                            </ul>
+                        </div>
+                        <div style="flex: 1; min-width: 300px; padding: 20px;">
+                            <h4>业务管理路径</h4>
+                            <ul style="margin-top: 10px;">
+                                <li>初级：业务分析师 / 数据产品助理</li>
+                                <li>中级：数据产品经理 / 数据分析经理</li>
+                                <li>高级：数据战略总监 / 数字化转型负责人</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i>💼</i> 行业分布与需求</h3>
+                <p>几乎所有行业都需要大数据管理与应用专业人才，但需求热点和侧重点有所不同：</p>
+                
+                <div class="chart-container">
+                    <div class="chart-title">大数据人才行业需求分布</div>
+                    <div id="industry-demand-chart" style="width: 100%; height: 350px;"></div>
+                </div>
+                
+                <!-- 已修改：增加政府机构小框，共五个小框依次排开 -->
+                <div class="industry-box-container">
+                    <div class="industry-box" style="background: linear-gradient(135deg, #e3f2fd, #bbdefb);">
+                        <h4>金融科技</h4>
+                        <p>风险管理、智能投顾、反欺诈分析</p>
+                    </div>
+                    <div class="industry-box" style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9);">
+                        <h4>电子商务</h4>
+                        <p>用户画像、推荐系统、销量预测</p>
+                    </div>
+                    <div class="industry-box" style="background: linear-gradient(135deg, #fff3e0, #ffe0b2);">
+                        <h4>医疗健康</h4>
+                        <p>疾病预测、药物研发、健康管理</p>
+                    </div>
+                    <div class="industry-box" style="background: linear-gradient(135deg, #f3e5f5, #e1bee7);">
+                        <h4>智能制造</h4>
+                        <p>预测性维护、供应链优化、质量控制</p>
+                    </div>
+                    <div class="industry-box" style="background: linear-gradient(135deg, #e1f5fe, #b3e5fc);">
+                        <h4>政府机构</h4>
+                        <p>智慧城市、公共安全、政策决策支持</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 专业比较 -->
+    <section id="comparison" class="section">
+        <div class="container">
+            <h2 class="section-title">专业比较：大数据领域的学科分工</h2>
+            <p class="section-subtitle">了解大数据管理与应用在数据科学领域中的独特定位</p>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>专业名称</th>
+                        <th>核心重点</th>
+                        <th>典型课程</th>
+                        <th>就业方向</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>大数据管理与应用</strong></td>
+                        <td>数据价值的实现与业务落地，技术与管理的平衡</td>
+                        <td>数据可视化、数据治理、商务智能、数据驱动的决策</td>
+                        <td>数据分析师、数据产品经理、业务分析师、数据治理专家</td>
+                    </tr>
+                    <tr>
+                        <td>数据科学与大数据技术</td>
+                        <td>算法研究与模型创新，技术深度探索</td>
+                        <td>机器学习、深度学习、大数据技术架构、算法设计</td>
+                        <td>数据科学家、算法工程师、机器学习工程师、大数据开发工程师</td>
+                    </tr>
+                    <tr>
+                        <td>计算机科学与技术</td>
+                        <td>计算理论与系统开发，广泛的计算基础</td>
+                        <td>数据结构、操作系统、计算机网络、软件工程</td>
+                        <td>软件开发工程师、系统架构师、前端/后端工程师、测试工程师</td>
+                    </tr>
+                    <tr>
+                        <td>信息管理与信息系统</td>
+                        <td>信息系统建设与运维，信息流程管理</td>
+                        <td>管理信息系统、数据库原理、系统分析与设计、IT项目管理</td>
+                        <td>系统分析师、IT项目经理、数据库管理员、ERP实施顾问</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <!-- 已修改：选择适合自己的方向板块，改为结合兴趣、能力模型、行业特色的分类展示 -->
+            <div class="card">
+                <h3 class="card-title"><i>🎯</i> 选择适合自己的专业方向</h3>
+                <p>大数据管理与应用专业学生可根据个人兴趣、能力模型和行业偏好，选择以下特色发展方向：</p>
+                
+                <div style="margin-top: 25px;">
+                    <!-- 方向1：技术应用型 -->
+                    <div class="direction-card" style="border-top-color: #3a86ff;">
+                        <h3 class="direction-card-title"><i style="color: #3a86ff;">🔧</i> 技术应用方向</h3>
+                        <div class="direction-card-content">
+                            <div class="direction-column">
+                                <h4>适合人群</h4>
+                                <ul>
+                                    <li>对编程和算法有浓厚兴趣</li>
+                                    <li>喜欢钻研技术细节和实现原理</li>
+                                    <li>善于逻辑思维和问题建模</li>
+                                    <li>享受通过技术解决复杂问题的成就感</li>
+                                </ul>
+                            </div>
+                            <div class="direction-column">
+                                <h4>核心能力要求</h4>
+                                <ul>
+                                    <li>扎实的编程基础（Python/Java/Scala）</li>
+                                    <li>大数据平台与工具使用经验</li>
+                                    <li>数据架构设计与优化能力</li>
+                                    <li>算法实现与性能调优技能</li>
+                                </ul>
+                            </div>
+                            <div class="direction-column">
+                                <h4>典型行业岗位</h4>
+                                <ul>
+                                    <li>数据工程师 / 数据架构师</li>
+                                    <li>大数据开发工程师</li>
+                                    <li>数据平台产品经理</li>
+                                    <li>技术解决方案专家</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 方向2：业务分析型 -->
+                    <div class="direction-card" style="border-top-color: #ff9e00;">
+                        <h3 class="direction-card-title"><i style="color: #ff9e00;">📊</i> 业务分析方向</h3>
+                        <div class="direction-card-content">
+                            <div class="direction-column">
+                                <h4>适合人群</h4>
+                                <ul>
+                                    <li>对商业和业务逻辑有敏锐洞察力</li>
+                                    <li>善于沟通和跨团队协作</li>
+                                    <li>喜欢从数据中发现商业价值</li>
+                                    <li>具备良好的数据敏感性和解读能力</li>
+                                </ul>
+                            </div>
+                            <div class="direction-column">
+                                <h4>核心能力要求</h4>
+                                <ul>
+                                    <li>业务理解与需求分析能力</li>
+                                    <li>数据可视化与沟通表达能力</li>
+                                    <li>统计分析与数据建模技能</li>
+                                    <li>行业知识与业务场景理解</li>
+                                </ul>
+                            </div>
+                            <div class="direction-column">
+                                <h4>典型行业岗位</h4>
+                                <ul>
+                                    <li>数据分析师 / 商业分析师</li>
+                                    <li>数据产品经理</li>
+                                    <li>用户增长分析师</li>
+                                    <li>运营数据分析师</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 方向3：数据治理型 -->
+                    <div class="direction-card" style="border-top-color: #38b000;">
+                        <h3 class="direction-card-title"><i style="color: #38b000;">🏛️</i> 数据治理方向</h3>
+                        <div class="direction-card-content">
+                            <div class="direction-column">
+                                <h4>适合人群</h4>
+                                <ul>
+                                    <li>关注数据合规与伦理问题</li>
+                                    <li>注重细节和流程规范性</li>
+                                    <li>对组织管理和制度建设感兴趣</li>
+                                    <li>具备良好的政策理解和执行能力</li>
+                                </ul>
+                            </div>
+                            <div class="direction-column">
+                                <h4>核心能力要求</h4>
+                                <ul>
+                                    <li>数据治理框架与标准理解</li>
+                                    <li>数据质量管理与监控能力</li>
+                                    <li>数据安全与隐私保护知识</li>
+                                    <li>数据政策与法规掌握</li>
+                                </ul>
+                            </div>
+                            <div class="direction-column">
+                                <h4>典型行业岗位</h4>
+                                <ul>
+                                    <li>数据治理专家 / 数据管理师</li>
+                                    <li>数据合规与安全专员</li>
+                                    <li>数据质量分析师</li>
+                                    <li>数据政策分析师</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 方向4：战略决策型 -->
+                    <div class="direction-card" style="border-top-color: #8338ec;">
+                        <h3 class="direction-card-title"><i style="color: #8338ec;">🎯</i> 战略决策方向</h3>
+                        <div class="direction-card-content">
+                            <div class="direction-column">
+                                <h4>适合人群</h4>
+                                <ul>
+                                    <li>具备宏观视野和战略思维</li>
+                                    <li>善于从复杂信息中提炼关键洞察</li>
+                                    <li>对行业趋势和商业机会敏感</li>
+                                    <li>具备领导力和决策能力</li>
+                                </ul>
+                            </div>
+                            <div class="direction-column">
+                                <h4>核心能力要求</h4>
+                                <ul>
+                                    <li>行业研究与趋势分析能力</li>
+                                    <li>战略规划与业务建模技能</li>
+                                    <li>高级数据分析与预测能力</li>
+                                    <li>商业洞察与决策支持能力</li>
+                                </ul>
+                            </div>
+                            <div class="direction-column">
+                                <h4>典型行业岗位</h4>
+                                <ul>
+                                    <li>数据战略顾问</li>
+                                    <li>商业智能分析师</li>
+                                    <li>决策支持专家</li>
+                                    <li>数字化转型顾问</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 页脚 - 已修改部分 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于本专业</h3>
+                    <p class="about-description">
+                        大数据管理与应用是一个融合数据技术与管理智慧的交叉学科，培养能够在数字化时代驱动组织创新和效率提升的专业人才。
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>核心能力</h3>
+                    <ul class="core-abilities">
+                        <li>数据采集与处理能力</li>
+                        <li>数据分析与挖掘能力</li>
+                        <li>数据可视化与沟通能力</li>
+                        <li>业务理解与决策支持能力</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>发展全景</h3>
+                    <p class="prospect-description">
+                        随着数字化转型加速，大数据管理与应用专业人才的需求将持续增长，职业发展空间广阔，薪资水平具有竞争力。该专业毕业生可在金融科技、电子商务、智能制造、医疗健康等多个行业发挥重要作用。
+                    </p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 大数据管理与应用专业全景介绍 | 数据驱动的决策时代已经到来</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // 导航栏交互效果
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.section');
+        
+        // 导航链接点击效果
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // 移除所有active类
+                navLinks.forEach(item => item.classList.remove('active'));
+                
+                // 为当前点击的链接添加active类
+                this.classList.add('active');
+                
+                // 滚动到对应部分
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // 滚动时更新导航栏状态和显示部分
+        window.addEventListener('scroll', function() {
+            // 导航栏背景变化
+            const nav = document.getElementById('main-nav');
+            if (window.scrollY > 100) {
+                nav.style.padding = '10px 0';
+                nav.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                nav.style.padding = '15px 0';
+                nav.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.1)';
+            }
+            
+            // 更新导航链接active状态
+            let currentSectionId = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    currentSectionId = '#' + section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === currentSectionId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // 滚动时显示内容
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (sectionTop < windowHeight * 0.75) {
+                    section.classList.add('visible');
+                }
+            });
+        });
+        
+        // 初始化部分可见性
+        window.dispatchEvent(new Event('scroll'));
+        
+        // 数据增长趋势图表
+        const dataGrowthChart = echarts.init(document.getElementById('data-growth-chart'));
+        const dataGrowthOption = {
+            tooltip: {
+                trigger: 'axis',
+                formatter: '{b}<br />数据总量: {c} ZB'
+            },
+            xAxis: {
+                type: 'category',
+                data: ['2020', '2021', '2022', '2023', '2024', '2025', '2026', '2027'],
+                axisLine: {
+                    lineStyle: {
+                        color: '#999'
+                    }
+                }
+            },
+            yAxis: {
+                type: 'value',
+                name: '数据总量 (ZB)',
+                axisLine: {
+                    lineStyle: {
+                        color: '#999'
+                    }
+                },
+                splitLine: {
+                    lineStyle: {
+                        color: '#f0f0f0'
+                    }
+                }
+            },
+            series: [
+                {
+                    name: '数据总量',
+                    type: 'line',
+                    data: [40, 65, 105, 160, 200, 240, 280, 320],
+                    smooth: true,
+                    lineStyle: {
+                        width: 4,
+                        color: '#3a86ff'
+                    },
+                    itemStyle: {
+                        color: '#3a86ff'
+                    },
+                    areaStyle: {
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                            { offset: 0, color: 'rgba(58, 134, 255, 0.4)' },
+                            { offset: 1, color: 'rgba(58, 134, 255, 0.05)' }
+                        ])
+                    },
+                    markPoint: {
+                        data: [
+                            { type: 'max', name: '最大值' }
+                        ]
+                    }
+                }
+            ],
+            grid: {
+                left: '3%',
+                right: '4%',
+                bottom: '10%',
+                top: '15%',
+                containLabel: true
+            }
+        };
+        dataGrowthChart.setOption(dataGrowthOption);
+        
+        // 人才需求图表
+        const talentDemandChart = echarts.init(document.getElementById('talent-demand-chart'));
+        const talentDemandOption = {
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: {
+                    type: 'shadow'
+                }
+            },
+            legend: {
+                data: ['人才需求', '人才供给']
+            },
+            xAxis: {
+                type: 'category',
+                data: ['数据分析师', '数据工程师', '数据科学家', '数据产品经理', '数据治理专家'],
+                axisLine: {
+                    lineStyle: {
+                        color: '#999'
+                    }
+                }
+            },
+            yAxis: {
+                type: 'value',
+                name: '数量 (万人)',
+                axisLine: {
+                    lineStyle: {
+                        color: '#999'
+                    }
+                },
+                splitLine: {
+                    lineStyle: {
+                        color: '#f0f0f0'
+                    }
+                }
+            },
+            series: [
+                {
+                    name: '人才需求',
+                    type: 'bar',
+                    data: [45, 38, 22, 18, 12],
+                    itemStyle: {
+                        color: '#3a86ff'
+                    },
+                    label: {
+                        show: true,
+                        position: 'top'
+                    }
+                },
+                {
+                    name: '人才供给',
+                    type: 'bar',
+                    data: [28, 25, 12, 10, 6],
+                    itemStyle: {
+                        color: '#ff9e00'
+                    },
+                    label: {
+                        show: true,
+                        position: 'top'
+                    }
+                }
+            ],
+            grid: {
+                left: '3%',
+                right: '4%',
+                bottom: '10%',
+                top: '15%',
+                containLabel: true
+            }
+        };
+        talentDemandChart.setOption(talentDemandOption);
+        
+        // 知识结构雷达图
+        const knowledgeRadarChart = echarts.init(document.getElementById('knowledge-radar-chart'));
+        const knowledgeRadarOption = {
+            tooltip: {
+                trigger: 'item'
+            },
+            radar: {
+                indicator: [
+                    { name: '计算机技术', max: 100 },
+                    { name: '统计分析', max: 100 },
+                    { name: '业务管理', max: 100 },
+                    { name: '数据治理', max: 100 },
+                    { name: '沟通协作', max: 100 },
+                    { name: '领域知识', max: 100 }
+                ],
+                center: ['50%', '50%'],
+                radius: '70%',
+                axisName: {
+                    color: '#666'
+                },
+                splitArea: {
+                    areaStyle: {
+                        color: ['rgba(58, 134, 255, 0.05)', 'rgba(58, 134, 255, 0.1)']
+                    }
+                },
+                axisLine: {
+                    lineStyle: {
+                        color: 'rgba(200, 200, 200, 0.5)'
+                    }
+                },
+                splitLine: {
+                    lineStyle: {
+                        color: 'rgba(200, 200, 200, 0.2)'
+                    }
+                }
+            },
+            series: [
+                {
+                    name: '知识能力',
+                    type: 'radar',
+                    data: [
+                        {
+                            value: [85, 80, 90, 75, 85, 70],
+                            name: '大数据管理与应用',
+                            symbol: 'circle',
+                            symbolSize: 8,
+                            lineStyle: {
+                                width: 2,
+                                color: '#3a86ff'
+                            },
+                            areaStyle: {
+                                color: 'rgba(58, 134, 255, 0.3)'
+                            }
+                        },
+                        {
+                            value: [95, 85, 60, 50, 65, 60],
+                            name: '数据科学',
+                            symbol: 'circle',
+                            symbolSize: 8,
+                            lineStyle: {
+                                width: 2,
+                                color: '#ff006e'
+                            },
+                            areaStyle: {
+                                color: 'rgba(255, 0, 110, 0.1)'
+                            }
+                        }
+                    ]
+                }
+            ],
+            legend: {
+                data: ['大数据管理与应用', '数据科学'],
+                bottom: 10
+            },
+            grid: {
+                containLabel: true
+            }
+        };
+        knowledgeRadarChart.setOption(knowledgeRadarOption);
+        
+        // 课程分布饼图
+        const curriculumPieChart = echarts.init(document.getElementById('curriculum-pie-chart'));
+        const curriculumPieOption = {
+            tooltip: {
+                trigger: 'item',
+                formatter: '{a} <br/>{b}: {c}学时 ({d}%)'
+            },
+            legend: {
+                orient: 'vertical',
+                left: 'left',
+                top: 'center'
+            },
+            series: [
+                {
+                    name: '课程类型',
+                    type: 'pie',
+                    radius: ['40%', '70%'],
+                    center: ['60%', '50%'],
+                    avoidLabelOverlap: false,
+                    itemStyle: {
+                        borderRadius: 10,
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    },
+                    label: {
+                        show: false,
+                        position: 'center'
+                    },
+                    emphasis: {
+                        label: {
+                            show: true,
+                            fontSize: '18',
+                            fontWeight: 'bold'
+                        }
+                    },
+                    labelLine: {
+                        show: false
+                    },
+                    data: [
+                        { value: 35, name: '技术类课程', itemStyle: { color: '#3a86ff' } },
+                        { value: 30, name: '管理类课程', itemStyle: { color: '#8338ec' } },
+                        { value: 25, name: '分析类课程', itemStyle: { color: '#ff006e' } },
+                        { value: 10, name: '通识与拓展', itemStyle: { color: '#ff9e00' } }
+                    ]
+                }
+            ]
+        };
+        curriculumPieChart.setOption(curriculumPieOption);
+        
+        // 薪资分布图表
+        const salaryChart = echarts.init(document.getElementById('salary-chart'));
+        const salaryOption = {
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: {
+                    type: 'shadow'
+                }
+            },
+            xAxis: {
+                type: 'category',
+                data: ['数据分析师', '数据工程师', '数据科学家', '数据产品经理', '商业分析师', '数据治理专家'],
+                axisLine: {
+                    lineStyle: {
+                        color: '#999'
+                    }
+                }
+            },
+            yAxis: {
+                type: 'value',
+                name: '年薪 (万元)',
+                axisLine: {
+                    lineStyle: {
+                        color: '#999'
+                    }
+                },
+                splitLine: {
+                    lineStyle: {
+                        color: '#f0f0f0'
+                    }
+                }
+            },
+            series: [
+                {
+                    name: '平均年薪',
+                    type: 'bar',
+                    data: [18, 25, 40, 30, 22, 28],
+                    itemStyle: {
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                            { offset: 0, color: '#3a86ff' },
+                            { offset: 1, color: '#8338ec' }
+                        ]),
+                        borderRadius: [5, 5, 0, 0]
+                    },
+                    label: {
+                        show: true,
+                        position: 'top',
+                        formatter: '{c}万'
+                    }
+                }
+            ],
+            grid: {
+                left: '3%',
+                right: '4%',
+                bottom: '10%',
+                top: '10%',
+                containLabel: true
+            }
+        };
+        salaryChart.setOption(salaryOption);
+        
+        // 行业需求图表
+        const industryDemandChart = echarts.init(document.getElementById('industry-demand-chart'));
+        const industryDemandOption = {
+            tooltip: {
+                trigger: 'item',
+                formatter: '{a} <br/>{b}: {c}%'
+            },
+            legend: {
+                orient: 'vertical',
+                left: 'left',
+                top: 'center'
+            },
+            series: [
+                {
+                    name: '行业需求',
+                    type: 'pie',
+                    radius: '70%',
+                    center: ['60%', '50%'],
+                    roseType: 'radius',
+                    itemStyle: {
+                        borderRadius: 5
+                    },
+                    label: {
+                        formatter: '{b|{b}} \n {c|{c}%}',
+                        rich: {
+                            b: {
+                                fontSize: 14,
+                                lineHeight: 20
+                            },
+                            c: {
+                                fontSize: 12,
+                                color: '#999'
+                            }
+                        }
+                    },
+                    data: [
+                        { value: 28, name: '电子商务', itemStyle: { color: '#3a86ff' } },
+                        { value: 22, name: '金融科技', itemStyle: { color: '#8338ec' } },
+                        { value: 18, name: '智能制造', itemStyle: { color: '#ff006e' } },
+                        { value: 15, name: '医疗健康', itemStyle: { color: '#ff9e00' } },
+                        { value: 10, name: '政府机构', itemStyle: { color: '#38b000' } },
+                        { value: 7, name: '其他行业', itemStyle: { color: '#6c757d' } }
+                    ]
+                }
+            ]
+        };
+        industryDemandChart.setOption(industryDemandOption);
+        
+        // 核心价值图表 - 已修改部分
+        const valueChart = echarts.init(document.getElementById('value-chart'));
+        const valueOption = {
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: {
+                    type: 'shadow'
+                }
+            },
+            xAxis: {
+                type: 'category',
+                data: ['技术理解', '业务洞察', '沟通能力', '决策支持'],
+                axisLine: {
+                    lineStyle: {
+                        color: '#999'
+                    }
+                }
+            },
+            yAxis: {
+                type: 'value',
+                name: '能力重要性 (%)',
+                min: 0,
+                max: 100,
+                axisLine: {
+                    lineStyle: {
+                        color: '#999'
+                    }
+                },
+                splitLine: {
+                    lineStyle: {
+                        color: '#f0f0f0'
+                    }
+                }
+            },
+            series: [
+                {
+                    name: '纯技术人员',
+                    type: 'bar',
+                    barWidth: '22%',
+                    barGap: '30%',
+                    data: [90, 40, 50, 30],
+                    itemStyle: {
+                        color: '#8338ec'
+                    },
+                    label: {
+                        show: true,
+                        position: 'top'
+                    }
+                },
+                {
+                    name: '业务管理人员',
+                    type: 'bar',
+                    barWidth: '22%',
+                    barGap: '30%',
+                    data: [30, 90, 70, 80],
+                    itemStyle: {
+                        color: '#ff9e00'
+                    },
+                    label: {
+                        show: true,
+                        position: 'top'
+                    }
+                },
+                {
+                    name: '大数据管理与应用',
+                    type: 'bar',
+                    barWidth: '22%',
+                    barGap: '30%',
+                    data: [75, 85, 90, 85],
+                    itemStyle: {
+                        color: '#3a86ff'
+                    },
+                    label: {
+                        show: true,
+                        position: 'top'
+                    }
+                }
+            ],
+            grid: {
+                left: '3%',
+                right: '4%',
+                bottom: '10%',
+                top: '15%',
+                containLabel: true
+            },
+            legend: {
+                data: ['纯技术人员', '业务管理人员', '大数据管理与应用'],
+                bottom: 0
+            }
+        };
+        valueChart.setOption(valueOption);
+        
+        // 卡片交互效果
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+                this.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.12)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.08)';
+            });
+        });
+        
+        // 交互式盒子效果
+        const interactiveBoxes = document.querySelectorAll('.interactive-box');
+        interactiveBoxes.forEach(box => {
+            box.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(10px)';
+            });
+            
+            box.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+        
+        // 行业小框悬停效果
+        const industryBoxes = document.querySelectorAll('.industry-box');
+        industryBoxes.forEach(box => {
+            box.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+                this.style.boxShadow = '0 8px 20px rgba(0, 0, 0, 0.15)';
+            });
+            
+            box.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = 'none';
+            });
+        });
+        
+        // 专业方向卡片悬停效果
+        const directionCards = document.querySelectorAll('.direction-card');
+        directionCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px)';
+                this.style.boxShadow = '0 12px 25px rgba(0, 0, 0, 0.12)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.08)';
+            });
+        });
+        
+        // 窗口大小变化时重绘图表
+        window.addEventListener('resize', function() {
+            dataGrowthChart.resize();
+            talentDemandChart.resize();
+            knowledgeRadarChart.resize();
+            curriculumPieChart.resize();
+            salaryChart.resize();
+            industryDemandChart.resize();
+            valueChart.resize();
+        });
+        
+        // 初始化页面时触发滚动事件以激活第一部分
+        window.dispatchEvent(new Event('scroll'));
+    </script>
+</body>
+</html>
